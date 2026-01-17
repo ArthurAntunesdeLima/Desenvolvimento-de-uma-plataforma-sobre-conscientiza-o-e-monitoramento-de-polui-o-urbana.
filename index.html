@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Poluição Urbana</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+/* SLIDE BASE */
+.slide {
+    height: 100vh;
+    position: relative;
+    scroll-snap-align: start;
+    display: flex;
+}
+
+/* BACKGROUND (IMAGEM) */
+.bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+}
+
+.bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+}
+
+/* CONTEÚDO */
+.conteudo {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+}
+
+/* CENTRALIZADO */
+.slide-centro .conteudo {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 60px;
+}
+
+/* DIVIDIDO */
+.slide-dividido .conteudo {
+    display: flex;
+}
+
+/* BLOCO IMAGEM (TÍTULO) */
+.imagem {
+    width: 70%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 80px;
+    color: white;
+}
+
+.imagem h2 {
+    font-size: 56px;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* TEXTO */
+.texto {
+    width: 30%;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+    color: white;
+}
+
+.texto p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* LISTAS */
+ul {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+/* INVERTER */
+.invertido .conteudo {
+    flex-direction: row-reverse;
+}
+
+/* CORES DO TEXTO */
+.ar-txt { background: #1f3d5a; }
+.sonora-txt { background: #1f5c57; }
+.agua-txt { background: #0b2e4f; }
+.solo-txt { background: #4a3a2f; }
+.solucoes-txt { background: #2a2a2a; }
+.instituicoes-txt { background: linear-gradient(135deg, #1a2b3c 0%, #2c3e50 100%); }
+
+/* TÍTULOS COM SOMBRA */
+h1, h2, h3 {
+    text-shadow: 0 4px 15px rgba(0,0,0,0.7);
+}
+
+h1 { 
+    font-size: 64px; 
+    margin-bottom: 20px;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.8);
+}
+
+h2 { 
+    font-size: 56px; 
+    margin-bottom: 20px;
+}
+
+h3 { 
+    font-size: 28px; 
+    margin: 25px 0 15px; 
+    color: #4cc9f0;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+}
+
+/* SUBTÍTULO */
+.subtitulo {
+    font-size: 24px;
+    max-width: 700px;
+    margin-top: 10px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    line-height: 1.4;
+}
+
+/* INSTITUIÇÕES */
+.instituicao {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #4cc9f0;
+}
+
+.instituicao h4 {
+    color: #4cc9f0;
+    margin-bottom: 10px;
+    font-size: 20px;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+/* QUADRO PARA SOLUÇÕES */
+.quadro-solucoes {
+    background: white;
+    border-radius: 15px;
+    padding: 40px;
+    color: #333;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.quadro-solucoes h2 {
+    color: #1f3d5a;
+    text-align: center;
+    margin-bottom: 40px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.quadro-solucoes h3 {
+    color: #2d5016;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* DESTAQUE DE DADOS */
+.dado-destaque {
+    background: rgba(76, 201, 240, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 15px 0;
+    border-left: 4px solid #4cc9f0;
+}
+
+.dado-destaque strong {
+    color: #4cc9f0;
+}
+
+/* RODAPÉ DE DIREITOS AUTORAIS */
+.rodape-direitos {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    z-index: 3;
+    padding: 0 20px;
+}
+
+.rodape-direitos p {
+    margin: 5px 0;
+    line-height: 1.4;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .slide-dividido .conteudo {
+        flex-direction: column !important;
+    }
+    
+    .imagem, .texto {
+        width: 100% !important;
+        padding: 40px 20px !important;
+    }
+    
+    h1 { 
+        font-size: 42px;
+        text-shadow: 0 4px 12px rgba(0,0,0,0.7);
+    }
+    
+    h2 { 
+        font-size: 36px;
+        text-shadow: 0 3px 10px rgba(0,0,0,0.6);
+    }
+    
+    h3 { 
+        font-size: 24px;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    
+    .subtitulo {
+        font-size: 18px;
+        text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+    }
+    
+    .texto p {
+        font-size: 16px;
+    }
+    
+    .slide-centro .conteudo {
+        padding: 30px;
+    }
+    
+    .quadro-solucoes {
+        padding: 25px;
+        margin: 20px;
+    }
+    
+    .rodape-direitos {
+        font-size: 12px;
+        bottom: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<section class="slide slide-centro">
+    <div class="bg" style="background-image:url('imagens/intro.jpg')"></div>
+    <div class="conteudo">
+        <div>
+            <h1>Poluição Urbana</h1>
+            <div class="subtitulo">
+                Os desafios ambientais das cidades modernas e o impacto na qualidade de vida
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROBLEMA -->
+<section class="slide slide-centro">
+    <div class="bg" style="background-image:url('imagens/problema.jpg')"></div>
+    <div class="conteudo">
+        <p style="max-width:700px; font-size:22px; text-shadow: 0 2px 5px rgba(0,0,0,0.5);">
+            A urbanização acelerada gera problemas ambientais que afetam a saúde pública,
+            aumentam doenças respiratórias e reduzem a qualidade de vida nas cidades.
+        </p>
+    </div>
+</section>
+
+<!-- AR -->
+<section class="slide slide-dividido invertido">
+    <div class="bg" style="background-image:url('imagens/poluicao-ar.jpg')"></div>
+    <div class="conteudo">
+        <div class="imagem">
+            <h2>Poluição do Ar</h2>
+        </div>
+        <div class="texto ar-txt">
+            <div>
+                <p><strong>Tráfego intenso:</strong> Em grandes centros urbanos, a frota de veículos é uma das 
+                principais fontes de poluição atmosférica. Congestionamentos aumentam o tempo de funcionamento 
+                dos motores, elevando as emissões de gases poluentes.</p>
+                
+                <p><strong>Atividade industrial:</strong> Regiões industrializadas enfrentam grandes emissões de 
+                resíduos industriais, que nem sempre são gerenciados de forma adequada e sustentável.</p>
+                
+                <ul>
+                    <li>Material Particulado (PM2.5 e PM10)</li>
+                    <li>Óxidos de nitrogênio (NOx)</li>
+                    <li>Dióxido de enxofre (SO₂)</li>
+                    <li>Monóxido de carbono (CO)</li>
+                </ul>
+                
+                <div class="dado-destaque">
+                    <p><strong>Impacto:</strong> Doenças respiratórias, cardiovasculares, e redução da expectativa de vida.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SONORA -->
+<section class="slide slide-dividido">
+    <div class="bg" style="background-image:url('imagens/poluicao-sonora.webp')"></div>
+    <div class="conteudo">
+        <div class="imagem">
+            <h2>Poluição Sonora</h2>
+        </div>
+        <div class="texto sonora-txt">
+            <div>
+                <p>Ruídos acima de 55 dB já causam desconforto. Em grandes cidades, o tráfego intenso 
+                e a expansão urbana desordenada amplificam os níveis de ruído ambiental.</p>
+                
+                <p><strong>Falta de planejamento urbano:</strong> A ausência de um equilíbrio entre mobilidade, 
+                habitação e meio ambiente perpetua os problemas de poluição sonora nas áreas urbanas.</p>
+                
+                <ul>
+                    <li>Tráfego veicular constante</li>
+                    <li>Construção civil sem controle adequado</li>
+                    <li>Atividades comerciais sem isolamento acústico</li>
+                    <li>Eventos públicos em áreas residenciais</li>
+                </ul>
+                
+                <div class="dado-destaque">
+                    <p><strong>Impacto:</strong> Estresse, perda auditiva, distúrbios do sono e redução de produtividade.</p>
+                </div>
+            </div>
+        </div>
+</section>
+
+<!-- ÁGUA -->
+<section class="slide slide-dividido invertido">
+    <div class="bg" style="background-image:url('imagens/poluicao-agua.jpg')"></div>
+    <div class="conteudo">
+        <div class="imagem">
+            <h2>Poluição da Água</h2>
+        </div>
+        <div class="texto agua-txt">
+            <div>
+                <p><strong>Recursos hídricos urbanos:</strong> Rios e reservatórios em áreas urbanas sofrem com 
+                diversos tipos de contaminação. Efluentes industriais lançados sem controle, esgoto sem tratamento 
+                adequado e lixo descartado irregularmente diminuem drasticamente a qualidade da água.</p>
+                
+                <p><strong>Gestão ineficiente:</strong> A baixa taxa de reciclagem em muitas cidades aumenta o volume 
+                de resíduos que podem contaminar corpos d'água e lençóis freáticos.</p>
+                
+                <ul>
+                    <li>Esgoto doméstico não tratado</li>
+                    <li>Resíduos industriais tóxicos</li>
+                    <li>Agrotóxicos e fertilizantes de áreas periurbanas</li>
+                    <li>Lixo plástico e resíduos sólidos</li>
+                </ul>
+                
+                <div class="dado-destaque">
+                    <p><strong>Impacto:</strong> Doenças transmitidas pela água, morte da vida aquática, escassez hídrica.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLO -->
+<section class="slide slide-dividido">
+    <div class="bg" style="background-image:url('imagens/poluicao-solo.jpg')"></div>
+    <div class="conteudo">
+        <div class="imagem">
+            <h2>Poluição do Solo</h2>
+        </div>
+        <div class="texto solo-txt">
+            <div>
+                <p><strong>Gestão de resíduos sólidos:</strong> A gestão ineficiente dos resíduos agrava a contaminação 
+                do solo urbano. Aterros sanitários sobrecarregados produzem gases poluentes que contaminam o solo e a atmosfera.</p>
+                
+                <p><strong>Expansão urbana desordenada:</strong> A redução das áreas verdes em decorrência da expansão 
+                urbana amplifica o desequilíbrio ambiental e a contaminação do solo.</p>
+                
+                <ul>
+                    <li>Lixões e aterros irregulares</li>
+                    <li>Produtos químicos industriais abandonados</li>
+                    <li>Resíduos de construção em locais inadequados</li>
+                    <li>Contaminação por atividades anteriores no solo</li>
+                </ul>
+                
+                <div class="dado-destaque">
+                    <p><strong>Impacto:</strong> Contaminação de alimentos, redução da fertilidade, poluição de lençóis freáticos.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SOLUÇÕES -->
+<section class="slide slide-centro">
+    <div class="bg" style="background-color: #1a1a1a"></div>
+    <div class="conteudo solucoes-txt">
+        <div class="quadro-solucoes">
+            <h2>Como Podemos Combater a Poluição?</h2>
+            
+            <div style="display: flex; gap: 60px; justify-content: center; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Papel do Cidadão</h3>
+                    <ul>
+                        <li>Usar transporte público, bicicleta ou caminhar</li>
+                        <li>Separar corretamente o lixo para reciclagem</li>
+                        <li>Economizar água e energia no dia a dia</li>
+                        <li>Consumir de forma consciente e sustentável</li>
+                        <li>Plantar árvores e cuidar de áreas verdes</li>
+                        <li>Denunciar crimes ambientais aos órgãos competentes</li>
+                    </ul>
+                </div>
+                
+                <div style="flex: 1; min-width: 300px;">
+                    <h3>Papel do Governo</h3>
+                    <ul>
+                        <li>Investir em transporte público de qualidade e acessível</li>
+                        <li>Criar e manter áreas verdes urbanas protegidas</li>
+                        <li>Fiscalizar rigorosamente indústrias poluidoras</li>
+                        <li>Implementar coleta seletiva eficiente em toda cidade</li>
+                        <li>Incluir educação ambiental no currículo escolar</li>
+                        <li>Oferecer incentivos para adoção de tecnologias limpas</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: #f0f8ff; border-radius: 10px;">
+                <h3 style="color: #1f5c57; text-align: center;">Políticas Públicas e Conscientização</h3>
+                <p style="text-align: center; color: #555;">
+                    A fiscalização adequada e educação ambiental são essenciais. Um planejamento urbano que considere 
+                    o equilíbrio entre mobilidade, habitação e meio ambiente é fundamental para resolver os problemas 
+                    de poluição de forma sustentável.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- INSTITUIÇÕES -->
+<section class="slide slide-centro">
+    <div class="bg" style="background-image:url('imagens/denuncia.jpg')"></div>
+    <div class="conteudo instituicoes-txt">
+        <div style="max-width: 1000px;">
+            <h2 style="color: white; margin-bottom: 40px;">Onde Buscar Ajuda e Fazer Denúncias</h2>
+            <p style="margin-bottom: 40px; font-size: 20px; color: #e0e0e0;">
+                Instituições que atuam no combate à poluição e recebem denúncias ambientais:
+            </p>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+                <div class="instituicao">
+                    <h4>IBAMA - Instituto Brasileiro do Meio Ambiente</h4>
+                    <p><strong>Atuação:</strong> Fiscalização ambiental em nível federal</p>
+                    <p><strong>Contato:</strong> Linha Verde: 0800 061 8080 | Site: ibama.gov.br</p>
+                </div>
+                
+                <div class="instituicao">
+                    <h4>Secretarias Estaduais de Meio Ambiente</h4>
+                    <p><strong>Atuação:</strong> Políticas e fiscalização ambiental estadual</p>
+                    <p><strong>Contato:</strong> Consulte o site do seu estado</p>
+                </div>
+                
+                <div class="instituicao">
+                    <h4>Ministério Público Estadual</h4>
+                    <p><strong>Atuação:</strong> Ações judiciais e investigações ambientais</p>
+                    <p><strong>Contato:</strong> Promotorias de Meio Ambiente locais</p>
+                </div>
+                
+                <div class="instituicao">
+                    <h4>Defesa Civil</h4>
+                    <p><strong>Atuação:</strong> Emergências e desastres ambientais</p>
+                    <p><strong>Contato:</strong> Telefone: 199 (24 horas)</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 40px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px; text-align: center;">
+                <h4 style="color: #4cc9f0; margin-bottom: 15px;">Importante</h4>
+                <p style="font-size: 16px; color: #e0e0e0;">
+                    Para denúncias locais, procure também a prefeitura de sua cidade. Muitos municípios têm 
+                    secretarias específicas para meio ambiente e canais de denúncia próprios.
+                </p>
+                <p style="margin-top: 15px; font-size: 14px; color: #b0b0b0;">
+                    Denúncias podem ser anônimas e são essenciais para combater crimes ambientais.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- DIREITOS AUTORAIS -->
+    <div class="rodape-direitos">
+        <p>© 2026 Arthur Antunes de Lima - Todos os direitos reservados</p>
+    </div>
+</section>
+
+</body>
+</html>
